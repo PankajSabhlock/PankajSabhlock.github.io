@@ -24,6 +24,8 @@ Animations respect reduced-motion settings and can be paused. Contact buttons op
 
 The GitHub Pages branch-root configuration above serves the NEBULA source at its matching path; `.nojekyll` is already present. The page uses version-pinned Lucide 0.468.0 and Tailwind CSS 3.4.17 scripts from their CDNs, so those scripts must be reachable by visitors.
 
+The settings wrench is Lordicon's [Wrench, Wired Flat (ID 409)](https://lordicon.com/icons/wired/flat/409-wrench), used under its Free license. The page includes the required [Lordicon attribution](https://lordicon.com/) and the exported animation is stored with the NEBULA page assets; see [Lordicon's license](https://lordicon.com/licenses) for its terms.
+
 Copyright © 2026 Pankaj Sabhlock. All rights reserved for the original NEBULA work. No license is granted to copy, modify, distribute, or reuse it without prior written permission. Third-party libraries, their names, and other third-party materials remain subject to their own licenses. Because NEBULA runs in a visitor's browser, this notice states the reuse terms but cannot technically prevent inspection or copying of its public source.
 
 ## Content and image credits

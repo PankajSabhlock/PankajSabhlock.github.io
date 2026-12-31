@@ -84,7 +84,7 @@
     {
       "id": "firework",
       "repo": "FireWork",
-      "title": "Nebula Fireworks",
+      "title": "Fireworks",
       "line": "Fireworks you can tune: size, speed and colour, then detonate.",
       "why": "Small, playful and fully tunable.",
       "tags": [
@@ -93,7 +93,7 @@
       ],
       "group": "creative",
       "url": "https://pankajsabhlock.github.io/FireWork/?v=comet-drawer-20261231",
-      "image": "assets/projects/firework.webp",
+      "image": "assets/projects/pankaj-fireworks.svg",
       "show": true
     },
     {

@@ -10,6 +10,8 @@
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Lordicon Web Player -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@lordicon/element@3.0.2"></script>
     <style>
         /* Custom Scrollbar Implementation */
         .custom-scrollbar::-webkit-scrollbar {
@@ -82,17 +84,64 @@
         }
 
         #sidebar {
-            top: calc(5rem + env(safe-area-inset-top, 0px));
-            right: calc(1rem + env(safe-area-inset-right, 0px));
-            width: min(18rem, calc(100vw - 2rem));
-            height: auto;
-            max-height: calc(100vh - 6rem);
-            max-height: calc(100dvh - 6rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+            top: 0;
+            right: 0;
+            width: min(20rem, calc(100vw - 3rem));
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100vh;
+            max-height: 100dvh;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            border-radius: 1rem 0 0 1rem;
         }
 
         .settings-content {
             min-height: 0;
             scrollbar-gutter: stable;
+        }
+
+        #menuToggle {
+            perspective: 600px;
+            transform-style: preserve-3d;
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+        }
+
+        #menuToggle:hover,
+        #menuToggle:focus-visible {
+            transform: rotateX(10deg) rotateY(-10deg) translateY(-1px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .settings-toggle-icon {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 2px 0 rgba(192, 132, 252, 0.6)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.5));
+            animation: settings-icon-arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
+            transition: transform 220ms ease;
+        }
+
+        .settings-toggle-icon img {
+            width: 100%;
+            height: 100%;
+        }
+
+        #menuToggle:hover .settings-toggle-icon,
+        #menuToggle:focus-visible .settings-toggle-icon {
+            transform: translateZ(12px) rotateX(-12deg) rotateY(18deg);
+        }
+
+        @keyframes settings-icon-arrive {
+            from {
+                opacity: 0;
+                transform: rotateY(-150deg) rotateX(30deg) scale(0.65);
+            }
+            to {
+                opacity: 1;
+                transform: rotateY(0) rotateX(0) scale(1);
+            }
         }
 
         input[type=range]:focus-visible,
@@ -109,6 +158,14 @@
                 transition-duration: 0.01ms !important;
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
+            }
+
+            #menuToggle:hover,
+            #menuToggle:focus-visible,
+            #menuToggle:hover .settings-toggle-icon,
+            #menuToggle:focus-visible .settings-toggle-icon {
+                transform: none;
+                box-shadow: none;
             }
         }
     </style>
@@ -130,18 +187,19 @@
                 <p class="text-xs text-gray-400 mt-1">Interactive Particle System</p>
             </div>
 
-            <!-- Mobile Menu Toggle (Visible only on small screens) -->
-            <button id="menuToggle" type="button" aria-label="Toggle settings" aria-controls="sidebar" aria-expanded="false" class="sm:hidden bg-gray-900/80 backdrop-blur p-2 rounded-lg border border-white/10 text-white">
-                <i data-lucide="menu" aria-hidden="true"></i>
+            <!-- Settings Toggle -->
+            <button id="menuToggle" type="button" aria-label="Hide settings" title="Hide settings" aria-controls="sidebar" aria-expanded="true" class="relative z-30 flex h-10 w-10 items-center justify-center bg-gray-900/80 backdrop-blur rounded-lg border border-white/10 text-white">
+                <lord-icon id="settingsMotionIcon" class="settings-toggle-icon" src="assets/wired-flat-409-wrench-hover-oscillate.json" trigger="hover" state="hover-oscillate" colors="primary:#ffffff,secondary:#c084fc" loading="interaction" aria-hidden="true">
+                    <img src="assets/wired-flat-409-wrench.svg" alt="">
+                </lord-icon>
             </button>
         </div>
 
         <!-- Sidebar / Controls Panel -->
-        <div id="sidebar" role="region" aria-label="Particle settings" aria-hidden="false" class="pointer-events-auto absolute bg-gray-900/80 backdrop-blur-md border border-white/10 rounded-xl flex flex-col transition-transform duration-300 origin-top-right transform scale-100 shadow-2xl">
+        <div id="sidebar" role="region" aria-label="Particle settings" aria-hidden="false" class="pointer-events-auto absolute z-20 bg-gray-900/80 backdrop-blur-md border border-white/10 flex flex-col transition-transform duration-300 origin-top-right transform translate-x-0 opacity-100 shadow-2xl">
 
             <div class="p-4 border-b border-white/10 flex justify-between items-center bg-white/5">
                 <span class="text-sm font-semibold text-gray-200">Settings</span>
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gray-400" aria-hidden="true"></i>
             </div>
 
             <!-- Scrollable Content Area -->
@@ -242,7 +300,7 @@
                 </button>
 
                 <p class="border-t border-white/10 pt-4 text-[10px] leading-relaxed text-gray-400">
-                    Copyright &copy; 2026 Pankaj Sabhlock. All rights reserved. No license is granted to copy, modify, distribute, or reuse the original NEBULA work. Third-party libraries and trademarks remain subject to their own licenses.
+                    Copyright &copy; 2026 Pankaj Sabhlock. All rights reserved. No license is granted to copy, modify, distribute, or reuse the original NEBULA work. Third-party libraries and trademarks remain subject to their own licenses. <a href="https://lordicon.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Animated icons by Lordicon.com</a>.
                 </p>
             </div>
         </div>
@@ -431,7 +489,9 @@
         }
 
         window.addEventListener('pointerdown', (event) => {
-            if (event.button !== 0 || isSettingsTarget(event.target)) return;
+            if (event.button !== 0) return;
+            if (isSettingsTarget(event.target)) return;
+            if (menuOpen) setMenuOpen(false);
             isDragging = true;
             activePointerId = event.pointerId;
             lastX = event.clientX;
@@ -502,29 +562,57 @@
 
         const menuButton = document.getElementById('menuToggle');
         const sidebar = document.getElementById('sidebar');
+        const settingsMotionIcon = document.getElementById('settingsMotionIcon');
+        const settingsStaticIcon = document.getElementById('settingsStaticIcon');
         let menuOpen = false;
+        let initialPanelTimer = null;
+
+        function updateSettingsIcon() {
+            if (prefersReducedMotion) {
+                settingsMotionIcon.removeAttribute('trigger');
+                if (typeof settingsMotionIcon.stop === 'function') settingsMotionIcon.stop();
+                return;
+            }
+            settingsMotionIcon.setAttribute('trigger', 'hover');
+        }
+
+        function cancelInitialPanelAutoHide() {
+            if (initialPanelTimer === null) return;
+            clearTimeout(initialPanelTimer);
+            initialPanelTimer = null;
+        }
 
         function setMenuOpen(open) {
             menuOpen = open;
-            sidebar.classList.toggle('scale-100', open);
+            sidebar.classList.toggle('translate-x-0', open);
+            sidebar.classList.toggle('translate-x-full', !open);
             sidebar.classList.toggle('opacity-100', open);
-            sidebar.classList.toggle('scale-0', !open);
             sidebar.classList.toggle('opacity-0', !open);
             sidebar.setAttribute('aria-hidden', String(!open));
             sidebar.inert = !open;
             menuButton.setAttribute('aria-expanded', String(open));
+            menuButton.setAttribute('aria-label', open ? 'Hide settings' : 'Show settings');
+            menuButton.title = open ? 'Hide settings' : 'Show settings';
+            cancelInitialPanelAutoHide();
         }
 
         menuButton.addEventListener('click', () => setMenuOpen(!menuOpen));
+        sidebar.addEventListener('pointerdown', cancelInitialPanelAutoHide);
+        sidebar.addEventListener('keydown', cancelInitialPanelAutoHide);
+        sidebar.addEventListener('input', cancelInitialPanelAutoHide);
+        window.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !menuOpen) return;
+            setMenuOpen(false);
+            menuButton.focus();
+        });
         window.addEventListener('resize', () => {
             resize();
             if (prefersReducedMotion) renderFrame();
-            if (window.innerWidth >= 640 && !menuOpen) setMenuOpen(true);
-            if (window.innerWidth < 640 && menuOpen) setMenuOpen(false);
         });
 
         function updateMotionPreference(event) {
             prefersReducedMotion = event.matches;
+            updateSettingsIcon();
             if (animationFrame !== null) cancelAnimationFrame(animationFrame);
             animationFrame = null;
             renderFrame();
@@ -537,8 +625,13 @@
         }
 
         lucide.createIcons();
+        updateSettingsIcon();
         resize();
-        setMenuOpen(window.innerWidth >= 640);
+        setMenuOpen(true);
+        initialPanelTimer = window.setTimeout(() => {
+            initialPanelTimer = null;
+            setMenuOpen(false);
+        }, 5000);
         renderFrame();
 
     </script>

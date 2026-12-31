@@ -71,7 +71,7 @@ function render(list){
   else items.forEach(function(c){c.classList.add('in')});
   apply('all')}
 chips.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-g'))})});
-fetch('projects.json?v=202612312016').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){render(d.projects||[])}).catch(function(){
+fetch('projects.json?v=202612312024').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){render(d.projects||[])}).catch(function(){
   root.textContent='';var p=el('p','lab-fallback');p.appendChild(document.createTextNode('The project list could not load. See the work on '));
   var a=el('a',null,'GitHub');a.href='https://github.com/PankajSabhlock';a.target='_blank';a.rel='noopener noreferrer';p.appendChild(a);p.appendChild(document.createTextNode('.'));root.appendChild(p)});
 })();
